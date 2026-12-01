@@ -887,6 +887,15 @@ function buildEmailHtml(type: ReminderType, fullName: string, event: LabEvent, o
   }
 }
 
+function renderIntensiveWhatsApp(event: LabEvent): string {
+  if (event.slug !== "four-fields-intensive-december-2026") return "";
+  return `
+    <div style="margin:20px 0;padding:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;text-align:center;">
+      <p style="margin:0 0 10px;font-size:15px;line-height:1.65;">WhatsApp is our main communication channel leading up to and during the Four Fields Intensive. Please join now so you don't miss important updates, announcements or instructions.</p>
+      <a href="https://chat.whatsapp.com/EdylR7upzIxFCKHotDMqyl?s=qt&amp;p=i&amp;iam=2" style="display:inline-block;padding:12px 18px;background:#1b4d3e;color:#fff;text-decoration:none;font-weight:700;border-radius:5px;">Join the Intensive WhatsApp Group</a>
+    </div>`;
+}
+
 function buildWeekEmail(fullName: string, event: LabEvent, origin: OriginAttribution): string {
   const firstName = firstWord(fullName);
   const description = event.description?.trim() ?? "";
@@ -911,7 +920,7 @@ function buildWeekEmail(fullName: string, event: LabEvent, origin: OriginAttribu
     ${renderDetailCard(event)}
     ${renderCalendarCta(event)}
 
-    ${renderWhatsAppCta("lab_reminder_email", `The ${noun} is where we train. WhatsApp is where we practice. Apply to Join the Field Room before we meet.`, origin, "week_reminder")}
+    ${event.slug === "four-fields-intensive-december-2026" ? renderIntensiveWhatsApp(event) : renderWhatsAppCta("lab_reminder_email", `The ${noun} is where we train. WhatsApp is where we practice. Apply to Join the Field Room before we meet.`, origin, "week_reminder")}
 
     <p style="margin:28px 0 0;font-size:15px;color:#555555;line-height:1.65;">
       Block out the time now so it's there when the day comes.
@@ -936,7 +945,7 @@ function build24hEmail(fullName: string, event: LabEvent, origin: OriginAttribut
     ${renderDetailCard(event)}
     ${renderJoinCta(event)}
 
-    ${renderWhatsAppCta("lab_reminder_email", `The ${noun} is where we train. WhatsApp is where we practice. Apply to Join the Field Room before we meet.`, origin, "24h_reminder")}
+    ${event.slug === "four-fields-intensive-december-2026" ? renderIntensiveWhatsApp(event) : renderWhatsAppCta("lab_reminder_email", `The ${noun} is where we train. WhatsApp is where we practice. Apply to Join the Field Room before we meet.`, origin, "24h_reminder")}
 
     <p style="margin:28px 0 0;font-size:15px;color:#555555;line-height:1.65;">
       See you tomorrow.
@@ -959,6 +968,7 @@ function build1hEmail(fullName: string, event: LabEvent): string {
     ${renderPrepNote(event)}
     ${renderDetailCard(event)}
     ${renderJoinCta(event)}
+    ${renderIntensiveWhatsApp(event)}
 
     <p style="margin:28px 0 0;font-size:15px;color:#555555;">
       See you soon.
@@ -977,6 +987,7 @@ function build10minEmail(fullName: string, event: LabEvent): string {
     </p>
 
     ${renderJoinCta(event)}
+    ${renderIntensiveWhatsApp(event)}
 
     <p style="margin:24px 0 0;font-size:15px;color:#444444;line-height:1.65;">
       Come live if you can. This will be practical, simple, and immediately usable.
@@ -1069,6 +1080,7 @@ function buildSessionEmail(fullName: string, event: LabEvent, ms: MultiSessionEv
 
     ${renderDetailCard(event, ms.sessions.indexOf(session))}
     ${renderJoinCta(event)}
+    ${renderIntensiveWhatsApp(event)}
 
     <p style="margin:28px 0 0;font-size:15px;color:#555555;">
       See you soon.
